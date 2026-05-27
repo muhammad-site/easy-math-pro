@@ -1,0 +1,593 @@
+[27.05.2026 10:23] Muhammad Rustamov: Muhammad Rustamov:
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EASY MATH PRO</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f3f7ff;
+    color:#111827;
+    transition:0.4s;
+}
+
+/* DARK MODE */
+body.dark{
+    background:#111827;
+    color:white;
+}
+
+/* HEADER */
+header{
+    background:linear-gradient(45deg,#2563eb,#1e40af);
+    color:white;
+    text-align:center;
+    padding:25px;
+}
+
+header h1{
+    font-size:40px;
+}
+
+/* NAV */
+nav{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    background:white;
+    padding:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    transition:0.4s;
+}
+
+body.dark nav{
+    background:#1f2937;
+}
+
+nav button{
+    padding:12px 18px;
+    border:none;
+    border-radius:10px;
+    background:#e5e7eb;
+    cursor:pointer;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav button:hover{
+    transform:scale(1.05);
+}
+
+nav button.active{
+    background:#2563eb;
+    color:white;
+}
+
+body.dark nav button{
+    background:#374151;
+    color:white;
+}
+
+/* SECTION */
+section{
+    display:none;
+    padding:30px;
+}
+
+section.active{
+    display:block;
+}
+
+/* BOX */
+.box{
+    width:90%;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+body.dark .box{
+    background:#1f2937;
+}
+
+/* GRID */
+.gallery,
+.video-gallery,
+.formula-gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:20px;
+}
+
+/* CARD */
+.card,
+.video-card,
+.formula-card{
+    background:#f9fafb;
+    padding:15px;
+    border-radius:15px;
+    box-shadow:0 2px 10px rgba(0,0,0,0.08);
+    transition:0.4s;
+}
+
+body.dark .card,
+body.dark .video-card,
+body.dark .formula-card{
+    background:#374151;
+}
+
+/* IMAGE */
+.card img,
+.formula-card img{
+    width:100%;
+    height:200px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+/* VIDEO */
+.video-card video{
+    width:100%;
+    border-radius:10px;
+}
+
+/* PDF */
+iframe{
+    width:100%;
+    height:300px;
+    border:none;
+    border-radius:10px;
+    background:white;
+}
+
+/* BUTTON */
+.pdf-btn{
+    display:inline-block;
+    margin-top:10px;
+    margin-right:5px;
+    padding:10px 15px;
+    background:#2563eb;
+    color:white;
+    text-decoration:none;
+    border-radius:8px;
+}
+
+/* TEXTAREA */
+textarea{
+    width:100%;
+    height:90px;
+    margin-top:10px;
+    padding:10px;
+    border-radius:10px;
+    border:1px solid #ccc;
+    resize:none;
+}
+
+body.dark textarea{
+    background:#111827;
+    color:white;
+    border:1px solid #555;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+
+    header h1{
+        font-size:28px;
+    }
+
+    nav button{
+        width:100%;
+    }
+
+}
+<!-- SHU ANIMATSIYA KODLARINI SIZNING HOZIRGI KODINGIZDAGI <style> ICHIGA QO‘SHING -->
+
+<style>
+
+/* HEADER ANIMATION */
+header{
+    animation:topFade 1s ease;
+}
+
+/* TITLE GLOW */
+header h1{
+    animation:glow 2s infinite alternate;
+}
+
+/* SECTION ANIMATION */
+section{
+    animation:fadeSection 0.7s ease;
+}
+
+/* BOX */
+.box{
+    animation:zoomIn 0.8s ease;
+}
+
+/* CARD EFFECT */
+.card,
+.video-card,
+.formula-card{
+    transition:0.4s;
+}
+
+.card:hover,
+.video-card:hover,
+.formula-card:hover{
+    transform:translateY(-10px) scale(1.03);
+    box-shadow:0 10px 25px rgba(0,0,0,0.18);
+}
+
+/* IMAGE EFFECT */
+.card img,
+.formula-card img{
+    transition:0.5s;
+}
+
+.card:hover img,
+.formula-card:hover img{
+    transform:scale(1.08);
+}
+
+/* VIDEO EFFECT */
+.video-card video{
+    transition:0.4s;
+}
+
+.video-card:hover video{
+    transform:scale(1.03);
+}
+
+/* BUTTON EFFECT */
+nav button{
+    position:relative;
+    overflow:hidden;
+}
+
+nav button::after{
+    content:"";
+    position:absolute;
+    width:0;
+    height:0;
+    background:rgba(255,255,255,0.3);
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    transition:0.5s;
+}
+[27.05.2026 10:23] Muhammad Rustamov: nav button:hover::after{
+    width:300px;
+    height:300px;
+}
+
+/* TEXTAREA EFFECT */
+textarea{
+    transition:0.3s;
+}
+
+textarea:focus{
+    outline:none;
+    border:2px solid #2563eb;
+    box-shadow:0 0 12px rgba(37,99,235,0.4);
+}
+
+/* KEYFRAMES */
+
+@keyframes fadeSection{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes zoomIn{
+    from{
+        opacity:0;
+        transform:scale(0.9);
+    }
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+@keyframes topFade{
+    from{
+        opacity:0;
+        transform:translateY(-30px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes glow{
+    from{
+        text-shadow:0 0 10px white;
+    }
+    to{
+        text-shadow:0 0 25px #93c5fd;
+    }
+}
+
+</style>
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>EASY MATH PRO</h1>
+<p>Professional matematika platformasi</p>
+</header>
+
+<!-- NAV -->
+<nav>
+
+<button onclick="openTab('yutuq',this)" class="active">
+Yutuqlar
+</button>
+
+<button onclick="openTab('dars',this)">
+Darslar
+</button>
+
+<button onclick="openTab('formula',this)">
+Formulalar
+</button>
+
+<button onclick="openTab('misol',this)">
+Misollar
+</button>
+
+<button onclick="openTab('tahlil',this)">
+Tahlil
+</button>
+
+<button onclick="toggleDarkMode()">
+🌙 Dark Mode
+</button>
+
+</nav>
+
+<!-- YUTUQLAR -->
+<section id="yutuq" class="active">
+
+<div class="box">
+
+<h2>Rustamov Muhammad yutuqlari</h2>
+
+<div class="gallery">
+
+<div class="card">
+<img src="yutuq1.jpg">
+<textarea placeholder="1-rasm haqida yozing"></textarea>
+</div>
+
+<div class="card">
+<img src="yutuq2.jpg">
+<textarea placeholder="2-rasm haqida yozing"></textarea>
+</div>
+
+<div class="card">
+<img src="yutuq3.jpg">
+<textarea placeholder="3-rasm haqida yozing"></textarea>
+</div>
+
+<div class="card">
+<img src="yutuq4.jpg">
+<textarea placeholder="4-rasm haqida yozing"></textarea>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- DARSLAR -->
+<section id="dars">
+
+<div class="box">
+
+<h2>20 ta Video Darslar
+
+</h2>
+
+<div class="video-gallery">
+
+<div class="video-card"><h3>1-Dars</h3><video controls><source src="video1.mp4"></video></div>
+<div class="video-card"><h3>2-Dars</h3><video controls><source src="video2.mp4"></video></div>
+<div class="video-card"><h3>3-Dars</h3><video controls><source src="video3.mp4"></video></div>
+<div class="video-card"><h3>4-Dars</h3><video controls><source src="video4.mp4"></video></div>
+<div class="video-card"><h3>5-Dars</h3><video controls><source src="video5.mp4"></video></div>
+<div class="video-card"><h3>6-Dars</h3><video controls><source src="video6.mp4"></video></div>
+<div class="video-card"><h3>7-Dars</h3><video controls><source src="video7.mp4"></video></div>
+<div class="video-card"><h3>8-Dars</h3><video controls><source src="video8.mp4"></video></div>
+<div class="video-card"><h3>9-Dars</h3><video controls><source src="video9.mp4"></video></div>
+<div class="video-card"><h3>10-Dars</h3><video controls><source src="video10.mp4"></video></div>
+<div class="video-card"><h3>11-Dars</h3><video controls><source src="video11.mp4"></video></div>
+<div class="video-card"><h3>12-Dars</h3><video controls><source src="video12.mp4"></video></div>
+<div class="video-card"><h3>13-Dars</h3><video controls><source src="video13.mp4"></video></div>
+<div class="video-card"><h3>14-Dars</h3><video controls><source src="video14.mp4"></video></div>
+<div class="video-card"><h3>15-Dars</h3><video controls><source src="video15.mp4"></video></div>
+<div class="video-card"><h3>16-Dars</h3><video controls><source src="video16.mp4"></video></div>
+<div class="video-card"><h3>17-Dars</h3><video controls><source src="video17.mp4"></video></div>
+<div class="video-card"><h3>18-Dars</h3><video controls><source src="video18.mp4"></video></div>
+<div class="video-card"><h3>19-Dars</h3><video controls><source src="video19.mp4"></video></div>
+<div class="video-card"><h3>20-Dars</h3><video controls><source src="video20.mp4"></video></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FORMULALAR -->
+<section id="formula">
+[27.05.2026 10:23] Muhammad Rustamov: <div class="box">
+
+<h2>20 ta Formula</h2>
+
+<div class="formula-gallery">
+
+<div class="formula-card"><img src="formula1.jpg"><h3>1-Dars</h3></div>
+<div class="formula-card"><img src="formula2.jpg"><h3>2-Dars</h3></div>
+<div class="formula-card"><img src="formula3.jpg"><h3>3-Dars</h3></div>
+<div class="formula-card"><img src="formula4.jpg"><h3>4-Dars</h3></div>
+<div class="formula-card"><img src="formula5.jpg"><h3>5-Dars</h3></div>
+<div class="formula-card"><img src="formula6.jpg"><h3>6-Dars</h3></div>
+<div class="formula-card"><img src="formula7.jpg"><h3>7-Dars</h3></div>
+<div class="formula-card"><img src="formula8.jpg"><h3>8-Dars</h3></div>
+<div class="formula-card"><img src="formula9.jpg"><h3>9-Dars</h3></div>
+<div class="formula-card"><img src="formula10.jpg"><h3>10-Dars</h3></div>
+<div class="formula-card"><img src="formula11.jpg"><h3>11-Dars</h3></div>
+<div class="formula-card"><img src="formula12.jpg"><h3>12-Dars</h3></div>
+<div class="formula-card"><img src="formula13.jpg"><h3>13-Dars</h3></div>
+<div class="formula-card"><img src="formula14.jpg"><h3>14-Dars</h3></div>
+<div class="formula-card"><img src="formula15.jpg"><h3>15-Dars</h3></div>
+<div class="formula-card"><img src="formula16.jpg"><h3>16-Dars</h3></div>
+<div class="formula-card"><img src="formula17.jpg"><h3>17-Dars</h3></div>
+<div class="formula-card"><img src="formula18.jpg"><h3>18-Dars</h3></div>
+<div class="formula-card"><img src="formula19.jpg"><h3>19-Dars</h3></div>
+<div class="formula-card"><img src="formula20.jpg"><h3>20-Dars</h3></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- MISOLLAR -->
+<section id="misol">
+
+<div class="box">
+
+<h2>20 ta Misollar PDF</h2>
+
+<div class="formula-gallery">
+
+<div class="formula-card"><h3>1-Dars</h3><iframe src="misol1.pdf"></iframe></div>
+<div class="formula-card"><h3>2-Dars</h3><iframe src="misol2.pdf"></iframe></div>
+<div class="formula-card"><h3>3-Dars</h3><iframe src="misol3.pdf"></iframe></div>
+<div class="formula-card"><h3>4-Dars</h3><iframe src="misol4.pdf"></iframe></div>
+<div class="formula-card"><h3>5-Dars</h3><iframe src=
+
+"misol5.pdf"></iframe></div>
+<div class="formula-card"><h3>6-Dars</h3><iframe src="misol6.pdf"></iframe></div>
+<div class="formula-card"><h3>7-Dars</h3><iframe src="misol7.pdf"></iframe></div>
+<div class="formula-card"><h3>8-Dars</h3><iframe src="misol8.pdf"></iframe></div>
+<div class="formula-card"><h3>9-Dars</h3><iframe src="misol9.pdf"></iframe></div>
+<div class="formula-card"><h3>10-Dars</h3><iframe src="misol10.pdf"></iframe></div>
+<div class="formula-card"><h3>11-Dars</h3><iframe src="misol11.pdf"></iframe></div>
+<div class="formula-card"><h3>12-Dars</h3><iframe src="misol12.pdf"></iframe></div>
+<div class="formula-card"><h3>13-Dars</h3><iframe src="misol13.pdf"></iframe></div>
+<div class="formula-card"><h3>14-Dars</h3><iframe src="misol14.pdf"></iframe></div>
+<div class="formula-card"><h3>15-Dars</h3><iframe src="misol15.pdf"></iframe></div>
+<div class="formula-card"><h3>16-Dars</h3><iframe src="misol16.pdf"></iframe></div>
+<div class="formula-card"><h3>17-Dars</h3><iframe src="misol17.pdf"></iframe></div>
+<div class="formula-card"><h3>18-Dars</h3><iframe src="misol18.pdf"></iframe></div>
+<div class="formula-card"><h3>19-Dars</h3><iframe src="misol19.pdf"></iframe></div>
+<div class="formula-card"><h3>20-Dars</h3><iframe src="misol20.pdf"></iframe></div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- TAHLIL -->
+<section id="tahlil">
+
+<div class="box">
+
+<h2>20 ta Tahlil PDF</h2>
+
+<div class="formula-gallery">
+
+<div class="formula-card"><h3>1-Tahlil</h3><iframe src="tahlil1.pdf"></iframe></div>
+<div class="formula-card"><h3>2-Tahlil</h3><iframe src="tahlil2.pdf"></iframe></div>
+<div class="formula-card"><h3>3-Tahlil</h3><iframe src="tahlil3.pdf"></iframe></div>
+<div class="formula-card"><h3>4-Tahlil</h3><iframe src="tahlil4.pdf"></iframe></div>
+[27.05.2026 10:23] Muhammad Rustamov: <div class="formula-card"><h3>5-Tahlil</h3><iframe src="tahlil5.pdf"></iframe></div>
+<div class="formula-card"><h3>6-Tahlil</h3><iframe src="tahlil6.pdf"></iframe></div>
+<div class="formula-card"><h3>7-Tahlil</h3><iframe src="tahlil7.pdf"></iframe></div>
+<div class="formula-card"><h3>8-Tahlil</h3><iframe src="tahlil8.pdf"></iframe></div>
+<div class="formula-card"><h3>9-Tahlil</h3><iframe src="tahlil9.pdf"></iframe></div>
+<div class="formula-card"><h3>10-Tahlil</h3><iframe src="tahlil10.pdf"></iframe></div>
+<div class="formula-card"><h3>11-Tahlil</h3><iframe src="tahlil11.pdf"></iframe></div>
+<div class="formula-card"><h3>12-Tahlil</h3><iframe src="tahlil12.pdf"></iframe></div>
+<div class="formula-card"><h3>13-Tahlil</h3><iframe src="tahlil13.pdf"></iframe></div>
+<div class="formula-card"><h3>14-Tahlil</h3><iframe src="tahlil14.pdf"></iframe></div>
+<div class="formula-card"><h3>15-Tahlil</h3><iframe src="tahlil15.pdf"></iframe></div>
+<div class="formula-card"><h3>16-Tahlil</h3><iframe src="tahlil16.pdf"></iframe></div>
+<div class="formula-card"><h3>17-Tahlil</h3><iframe src="tahlil17.pdf"></iframe></div>
+<div class="formula-card"><h3>18-Tahlil</h3><iframe src="tahlil18.pdf"></iframe></div>
+<div class="formula-card"><h3>19-Tahlil</h3><iframe src="tahlil19.pdf"></iframe></div>
+<div class="formula-card"><h3>20-Tahlil</h3><iframe src="tahlil20.pdf"></iframe></div>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function openTab(tabId, element){
+
+let sections = document.querySelectorAll("section");
+
+sections.forEach(function(section){
+section.classList.remove("active");
+});
+
+document.getElementById(tabId).classList.add("active");
+
+let buttons = document.querySelectorAll("nav button");
+
+buttons.forEach(function(button){
+button.classList.remove("active");
+});
+
+element.classList.add("active");
+
+}
+
+/* DARK MODE */
+
+function toggleDarkMode(){
+
+document.body.classList.toggle("dark");
+
+}
+
+</script>
+
+</body>
+</html>
